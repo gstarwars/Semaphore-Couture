@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Look Closer | Semaphore Couture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="closer-page">
+
+    <header>
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html" class="active">Look Closer</a>
+            <a href="code.html">The Code</a>
+            <a href="alphabet.html">The Alphabet</a>
+            <a href="hidden.html">Hidden Message</a>
+            <a href="decode.html">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+    </header>
+
+    <main class="closer-content">
+
+        <h1>LOOK CLOSER</h1>
+
+        <h2>NOT JUST FASHION POSES</h2>
+
+        <p class="closer-subtitle">
+            Hidden messages in the arm positions.
+        </p>
+
+        <div class="closer-models">
+
+            <div class="closer-model">
+                <img src="images/model1.png" alt="First fashion model">
+                <span class="hidden-letter">W</span>
+            </div>
+
+            <div class="closer-model">
+                <img src="images/model2.png" alt="Second fashion model">
+                <span class="hidden-letter">A</span>
+            </div>
+
+            <div class="closer-model">
+                <img src="images/model3.png" alt="Third fashion model">
+                <span class="hidden-letter">T</span>
+            </div>
+
+            <div class="closer-model">
+                <img src="images/model4.png" alt="Fourth fashion model">
+                <span class="hidden-letter">C</span>
+            </div>
+
+            <div class="closer-model">
+                <img src="images/model5.png" alt="Fifth fashion model">
+                <span class="hidden-letter">H</span>
+            </div>
+
+        </div>
+
+        <div class="closer-description">
+
+            <p>
+                What if these models were trying to tell you something?
+                Look beyond the dresses and pay attention to their gestures.
+                Fashion may be more than just something we wear.
+                It can also be a language.
+            </p>
+
+            <button class="closer-button" id="revealButton"
+                onclick="revealLetters()">
+                REVEAL THE MESSAGE
+            </button>
+
+            <p id="secret-message">
+                WATCH — Who is watching you?
+            </p>
+
+        </div>
+
+        <div class="closer-navigation">
+
+            <a href="collection.html">
+                ← BACK TO COLLECTION
+            </a>
+
+            <a href="code.html">
+                INVESTIGATE THE CODE →
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Semaphore Couture
+    </footer>
+
+    <script>
+        function revealLetters() {
+            const letters = document.querySelectorAll(".hidden-letter");
+            const message = document.getElementById("secret-message");
+            const button = document.getElementById("revealButton");
+
+            const revealed = message.classList.toggle("revealed");
+
+            letters.forEach(letter => {
+                letter.classList.toggle("revealed", revealed);
+            });
+
+            button.textContent = revealed
+                ? "HIDE THE MESSAGE"
+                : "REVEAL THE MESSAGE";
+        }
+    </script>
+
+</body>
+</html>

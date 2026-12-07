@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About Semaphore | Semaphore Couture</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(
+                120deg, #424bb0, #232047
+            );
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 30px 5%;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #10143e;
+            text-shadow: 2px 2px #8bd5df;
+        }
+
+        .logo span {
+            color: white;
+            text-shadow: none;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8bd5df;
+        }
+
+        /* PAGE TITLE */
+
+        .page-title {
+            text-align: center;
+            margin: 30px 5% 40px;
+        }
+
+        .page-title .subtitle {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 38px;
+            margin: 0;
+        }
+
+        .page-title h1 {
+            font-family: Georgia, serif;
+            font-size: 65px;
+            color: #8bd5df;
+            margin: 10px 0;
+        }
+
+        .page-title p {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        /* HISTORY SECTION */
+
+        .history {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 1fr;
+            gap: 40px;
+            width: 90%;
+            margin: auto;
+            align-items: start;
+        }
+
+        .history-item {
+            text-align: center;
+        }
+
+        .history-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border: 1px solid rgba(139, 213, 223, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .history-item img:hover {
+            transform: scale(1.025);
+        }
+
+        .history-item h2 {
+            color: #8bd5df;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin: 20px 0 12px;
+        }
+
+        .history-item p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* BOTTOM BUTTONS */
+
+        .bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 50px 5%;
+        }
+
+        .bottom a {
+            padding: 16px 25px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .bottom a:hover {
+            background: #8bd5df;
+            color: #232047;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            padding: 20px;
+            opacity: 0.7;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+
+            .history {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .page-title h1 {
+                font-size: 42px;
+            }
+
+            .page-title .subtitle {
+                font-size: 28px;
+            }
+
+            .history-item img {
+                height: 320px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+        }
+/* THE ARTIST'S PERSPECTIVE */
+
+.artist-perspective {
+    width: 90%;
+    margin: 60px auto 40px;
+    padding: 50px 20px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.section-label {
+    color: #8bd5df;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.artist-perspective h2 {
+    color: #8bd5df;
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.artist-quote {
+    font-size: 20px;
+    line-height: 1.7;
+    color: white;
+}
+
+
+/* THE FINAL TRANSMISSION */
+
+.final-transmission {
+    width: 90%;
+    margin: 40px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(139, 213, 223, 0.3);
+}
+
+#finalMessage {
+    font-family: monospace;
+    font-size: 25px;
+    letter-spacing: 4px;
+    line-height: 1.8;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+#finalButton {
+    background: transparent;
+    border: 1px solid #8bd5df;
+    color: white;
+    padding: 15px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#finalButton:hover {
+    background: #8bd5df;
+    color: #232047;
+}
+
+#finalExplanation {
+    max-width: 650px;
+    margin: 25px auto 0;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* FINAL NAVIGATION */
+
+.final-ending {
+    text-align: center;
+    margin: 40px 5% 20px;
+}
+
+.final-ending h2 {
+    color: #8bd5df;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.final-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.final-navigation a {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    text-decoration: none;
+    padding: 16px 25px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.final-navigation a:hover {
+    background: #8bd5df;
+    color: #232047;
+}
+
+
+/* FINAL FOOTER */
+
+.final-footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px 20px 30px;
+    color: white;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.final-footer p {
+    margin: 12px 0;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .artist-perspective h2 {
+        font-size: 26px;
+    }
+
+    .artist-quote {
+        font-size: 17px;
+    }
+
+    #finalMessage {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .final-ending h2 {
+        font-size: 22px;
+    }
+
+    .final-navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="collection.html">The Collection</a>
+
+            <a href="closer.html">Look Closer</a>
+
+            <a href="code.html">The Code</a>
+
+            <a href="alphabet.html">The Alphabet</a>
+
+            <a href="hidden.html">Hidden Message</a>
+
+            <a href="decode.html">Decode It</a>
+
+            <a href="create.html">Create Your Own</a>
+
+            <a href="gallery.html">Your Collection</a>
+
+            <a href="about.html" class="active">Behind the Project</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="page-title">
+
+            <p class="subtitle">
+                The language of signals
+            </p>
+
+            <h1>ABOUT SEMAPHORE</h1>
+
+            <p>
+                History and evolution of the Code
+                and artistic expression
+            </p>
+
+        </section>
+
+        <section class="history">
+
+            <!-- IMAGE 1: THE INVENTION -->
+
+            <article class="history-item">
+
+                <img src="images/semaphore-history.png"
+                     alt="Claude Chappe's semaphore tower">
+
+                <h2>The Invention</h2>
+
+                <p>
+                    Around 1790–1792 during the French
+                    Revolution, Claude Chappe developed
+                    a mechanical tower system with
+                    pivoting wooden arms that could
+                    be read through telescopes.
+                </p>
+
+            </article>
+
+            <!-- IMAGE 2: FLAG SEMAPHORE -->
+
+            <article class="history-item">
+
+                <img src="images/semaphore-flags.png"
+                     alt="Sailor communicating with semaphore flags">
+
+                <h2>Flag Semaphore</h2>
+
+                <p>
+                    Handheld two-flag semaphore emerged
+                    during the nineteenth century as a
+                    portable form of visual communication.
+                    Different arm positions allowed people
+                    to communicate messages across distances.
+                </p>
+
+            </article>
+
+            <!-- IMAGE 3: MODERN SEMAPHORE -->
+
+            <article class="history-item">
+
+                <img src="images/semaphore-modern.png"
+                     alt="Railway semaphore signals">
+
+                <h2>Modern Semaphore</h2>
+
+                <p>
+                    Semaphore signalling continues to be
+                    used in maritime communication and
+                    youth organisations as a non-electronic
+                    method of communication. The broader
+                    concept of semaphore also exists in
+                    railway signalling and computer science.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- THE ARTIST'S PERSPECTIVE -->
+
+<section class="artist-perspective">
+
+    <p class="section-label">
+        THE ARTIST'S PERSPECTIVE
+    </p>
+
+    <h2>Turning Thoughts Into Reality.</h2>
+
+    <p class="artist-quote">
+        As an artist, I see creativity as a doorway
+        to a world filled with infinite creative pathways.
+    </p>
+
+</section>
+
+<!-- THE FINAL TRANSMISSION -->
+
+<section class="final-transmission">
+
+    <p class="section-label">
+        THE FINAL TRANSMISSION
+    </p>
+
+    <p id="finalMessage">
+        .- .-. - / ... .... --- ..- .-.. -.. /
+        -... . / ..-. .-. . .
+    </p>
+
+    <button id="finalButton"
+            onclick="revealFinalMessage()"
+            aria-expanded="false">
+
+        REVEAL THE FINAL MESSAGE
+
+    </button>
+
+    <p id="finalExplanation" hidden>
+        Creativity should not be controlled by algorithms,
+        trends or popularity. Art is a way of turning
+        our thoughts and emotions into reality without
+        losing what makes us unique.
+    </p>
+
+</section>
+
+<!-- FINAL NAVIGATION -->
+
+<section class="final-ending">
+
+    <h2>The Collection Ends. Creativity Doesn't.</h2>
+
+    <div class="final-navigation">
+
+        <a href="gallery.html">
+            &larr; YOUR COLLECTION
+        </a>
+
+        <a href="create.html">
+            TRY ANOTHER MESSAGE &rarr;
+        </a>
+
+        <a href="index.html">
+            RETURN TO HOME &rarr;
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="final-footer">
+
+    <p>Designed by Gareth Choo</p>
+
+    <p>CART 211 — Concordia University</p>
+
+    <p>&copy; 2026 Semaphore Couture</p>
+
+</footer>
+<script>
+
+    function revealFinalMessage() {
+
+        const message = document.getElementById("finalMessage");
+        const button = document.getElementById("finalButton");
+        const explanation = document.getElementById("finalExplanation");
+
+        if (explanation.hidden) {
+
+            message.textContent = "ART SHOULD BE FREE.";
+            message.style.color = "#8bd5df";
+
+            button.textContent = "HIDE THE FINAL MESSAGE";
+            button.setAttribute("aria-expanded", "true");
+
+            explanation.hidden = false;
+
+        } else {
+
+            message.textContent =
+                ".- .-. - / ... .... --- ..- .-.. -.. / -... . / ..-. .-. . .";
+
+            message.style.color = "white";
+
+            button.textContent = "REVEAL THE FINAL MESSAGE";
+            button.setAttribute("aria-expanded", "false");
+
+            explanation.hidden = true;
+
+        }
+
+    }
+
+</script>
+</body>
+
+</html>

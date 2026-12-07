@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Collection | Semaphore Couture</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #414bb0, #252244);
+            color: white;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 30px 5%;
+        }
+
+        .logo {
+            font-family: Arial, sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #10183e;
+            text-shadow: 2px 2px #78cbd5;
+        }
+
+        .logo span {
+            color: white;
+            text-shadow: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8bd5df;
+        }
+
+        main {
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #8bd5df;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+        }
+
+        .intro {
+            max-width: 650px;
+            margin: 20px auto 40px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .collection-label {
+            color: #8bd5df;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin: 40px 0 25px;
+        }
+
+        #gallery {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .collection-card {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(139, 213, 223, 0.3);
+            transition: 0.3s;
+        }
+
+        .collection-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .collection-card h2 {
+            color: #8bd5df;
+            font-size: 28px;
+        }
+
+        .signals {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 25px 0;
+        }
+
+        .signals svg {
+            width: 65px;
+            height: 100px;
+        }
+
+        .word-space {
+            width: 20px;
+        }
+
+        .message {
+            color: #8bd5df;
+            font-size: 24px;
+            letter-spacing: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #c4c8e0;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            background: transparent;
+            color: white;
+            border: 1px solid #8bd5df;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        .delete {
+            border-color: #d49aab;
+        }
+
+        .delete:hover {
+            background: #d49aab;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 60px 25px;
+            border: 1px solid rgba(139, 213, 223, 0.3);
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .empty h2 {
+            color: #8bd5df;
+            font-size: 30px;
+        }
+
+        .empty p {
+            line-height: 1.7;
+        }
+
+        .action {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .action:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        #status {
+            color: #8bd5df;
+            min-height: 25px;
+            margin: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 36px;
+            }
+
+            #gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html">Look Closer</a>
+            <a href="code.html">The Code</a>
+            <a href="alphabet.html">The Alphabet</a>
+            <a href="hidden.html">Hidden Message</a>
+            <a href="decode.html">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html" class="active">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1>YOUR COLLECTION</h1>
+
+        <p class="subtitle">
+            Your Thoughts. Your Identity.
+        </p>
+
+        <p class="intro">
+
+            Every message tells a different story.
+
+            This is your personal collection of hidden
+            transmissions, where your thoughts and emotions
+            become a visual language of their own.
+
+            No algorithms. No expectations. Just you.
+
+        </p>
+
+        <p class="collection-label" id="collectionCount">
+            YOUR SAVED TRANSMISSIONS
+        </p>
+
+        <div id="gallery"></div>
+
+        <p id="status" aria-live="polite"></p>
+
+        <div class="controls">
+
+            <a href="create.html" class="action">
+                + CREATE ANOTHER MESSAGE
+            </a>
+
+            <button type="button" id="clearAll">
+                CLEAR COLLECTION
+            </button>
+
+        </div>
+
+        <div class="bottom">
+
+            <a href="create.html" class="action">
+                &larr; BACK TO CREATE
+            </a>
+
+            <a href="about.html" class="action">
+                BEHIND THE PROJECT &rarr;
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        &copy; 2026 Semaphore Couture
+
+    </footer>
+
+    <script>
+
+        const alphabet = {
+
+            A: [0, 1],
+            B: [0, 2],
+            C: [0, 3],
+            D: [0, 4],
+            E: [0, 5],
+            F: [0, 6],
+            G: [0, 7],
+
+            H: [1, 2],
+            I: [1, 3],
+            J: [4, 6],
+            K: [1, 4],
+            L: [1, 5],
+            M: [1, 6],
+            N: [1, 7],
+
+            O: [2, 3],
+            P: [2, 4],
+            Q: [2, 5],
+            R: [2, 6],
+            S: [2, 7],
+
+            T: [3, 4],
+            U: [3, 5],
+            V: [4, 7],
+            W: [5, 6],
+            X: [5, 7],
+            Y: [3, 6],
+            Z: [6, 7]
+
+        };
+
+        const colours = [
+
+            "#83c9ef",
+            "#ed8bbd",
+            "#83d4a0",
+            "#a18be9",
+            "#e2d66c"
+
+        ];
+
+        const storageKey = "semaphoreCollection";
+
+        const gallery =
+            document.getElementById("gallery");
+
+        const status =
+            document.getElementById("status");
+
+        let collection = [];
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem(storageKey) || "[]"
+            );
+
+            if (Array.isArray(saved)) {
+
+                collection = saved.filter(item =>
+                    item &&
+                    typeof item.message === "string" &&
+                    /^[A-Z ]{1,40}$/.test(item.message)
+                );
+
+            }
+
+        } catch (error) {
+
+            status.textContent =
+                "Saved messages could not be loaded.";
+
+        }
+
+        function createArm(direction) {
+
+            const angle = direction * Math.PI / 4;
+
+            const x = 100 - 70 * Math.sin(angle);
+
+            const y = 90 + 70 * Math.cos(angle);
+
+            return `
+
+                <line x1="100" y1="90"
+                      x2="${x}" y2="${y}"
+                      stroke="#efd1b8"
+                      stroke-width="9"
+                      stroke-linecap="round"/>
+
+                <rect x="${x - 12}"
+                      y="${y - 12}"
+                      width="24"
+                      height="24"
+                      fill="#edc64c"/>
+
+                <path d="M${x - 12} ${y - 12}
+                         L${x + 12} ${y - 12}
+                         L${x + 12} ${y + 12} Z"
+                      fill="#dc6056"/>
+
+            `;
+
+        }
+
+        function createModel(letter, colour) {
+
+            const pose = alphabet[letter];
+
+            if (!pose) return "";
+
+            return `
+
+                <svg viewBox="0 0 200 270"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Semaphore gesture">
+
+                    ${createArm(pose[0])}
+
+                    ${createArm(pose[1])}
+
+                    <circle cx="100" cy="45"
+                            r="16" fill="#efd1b8"/>
+
+                    <path d="M84 43
+                             Q80 19 100 23
+                             Q120 19 116 43
+                             Q100 27 84 43"
+                          fill="#282535"/>
+
+                    <path d="M90 60 L90 75
+                             L110 75 L110 60"
+                          fill="#efd1b8"/>
+
+                    <path d="M85 72 L115 72
+                             L112 120 L150 225
+                             L50 225 L88 120 Z"
+                          fill="${colour}"/>
+
+                    <path d="M85 72 L112 120
+                             L50 225 L120 180 Z"
+                          fill="white"
+                          opacity="0.22"/>
+
+                    <path d="M115 72 L88 120
+                             L150 225 L90 190 Z"
+                          fill="black"
+                          opacity="0.15"/>
+
+                    <path d="M80 225 L75 255
+                             M120 225 L125 255"
+                          stroke="#efd1b8"
+                          stroke-width="9"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            `;
+
+        }
+
+        function saveCollection(updatedCollection) {
+
+            try {
+
+                localStorage.setItem(
+                    storageKey,
+                    JSON.stringify(updatedCollection)
+                );
+
+                collection = updatedCollection;
+
+                return true;
+
+            } catch (error) {
+
+                status.textContent =
+                    "Your browser could not save the changes.";
+
+                return false;
+
+            }
+
+        }
+
+        function displayCollection() {
+
+            gallery.innerHTML = "";
+
+            document.getElementById("collectionCount")
+                .textContent =
+                collection.length + " SAVED TRANSMISSIONS";
+
+            document.getElementById("clearAll")
+                .hidden = collection.length === 0;
+
+            if (collection.length === 0) {
+
+                gallery.innerHTML = `
+
+                    <div class="empty">
+
+                        <h2>Your collection is empty.</h2>
+
+                        <p>
+                            Every collection begins with an idea.
+                        </p>
+
+                        <p>
+                            Create your first hidden message
+                            and make it your own.
+                        </p>
+
+                        <a href="create.html" class="action">
+                            CREATE YOUR FIRST MESSAGE
+                        </a>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+            collection.forEach(function(item, index) {
+
+                const card = document.createElement("article");
+
+                card.className = "collection-card";
+
+                let signals = "";
+
+                let colourIndex = 0;
+
+                for (const letter of item.message) {
+
+                    if (letter === " ") {
+
+                        signals +=
+                            '<span class="word-space"></span>';
+
+                    } else {
+
+                        signals += createModel(
+                            letter,
+                            colours[colourIndex % colours.length]
+                        );
+
+                        colourIndex++;
+
+                    }
+
+                }
+
+                card.innerHTML = `
+
+                    <h2>
+                        TRANSMISSION ${String(index + 1).padStart(2, "0")}
+                    </h2>
+
+                    <p class="date"></p>
+
+                    <div class="signals">
+                        ${signals}
+                    </div>
+
+                    <p class="message">
+                        HIDDEN MESSAGE
+                    </p>
+
+                    <div class="controls">
+
+                        <button type="button" class="reveal">
+                            REVEAL MESSAGE
+                        </button>
+
+                        <button type="button" class="delete">
+                            DELETE
+                        </button>
+
+                    </div>
+
+                `;
+
+                card.querySelector(".date").textContent =
+                    new Date(item.date).toLocaleDateString();
+
+                const revealButton =
+                    card.querySelector(".reveal");
+
+                const messageText =
+                    card.querySelector(".message");
+
+                let revealed = false;
+
+                revealButton.addEventListener("click", function() {
+
+                    revealed = !revealed;
+
+                    messageText.textContent = revealed
+                        ? item.message
+                        : "HIDDEN MESSAGE";
+
+                    revealButton.textContent = revealed
+                        ? "HIDE MESSAGE"
+                        : "REVEAL MESSAGE";
+
+                });
+
+                card.querySelector(".delete")
+                    .addEventListener("click", function() {
+
+                        if (confirm("Delete this transmission?")) {
+
+                            const updated = collection.filter(
+                                (_, i) => i !== index
+                            );
+
+                            if (saveCollection(updated)) {
+
+                                displayCollection();
+
+                                status.textContent =
+                                    "Transmission deleted.";
+
+                            }
+
+                        }
+
+                    });
+
+                gallery.appendChild(card);
+
+            });
+
+        }
+
+        document.getElementById("clearAll")
+            .addEventListener("click", function() {
+
+                if (confirm("Delete all saved transmissions?")) {
+
+                    if (saveCollection([])) {
+
+                        displayCollection();
+
+                        status.textContent =
+                            "Your collection has been cleared.";
+
+                    }
+
+                }
+
+            });
+
+        displayCollection();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+
+/* SEMAPHORE COUTURE - HOME PAGE */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4054C5, #25214F);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    animation: fadeIn 0.8s ease;
+}
+
+/* HEADER AND LOGO */
+
+header {
+    padding: 25px 5%;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    color: #17104F;
+    text-shadow: 2px 2px #55D9DF;
+}
+
+.logo span {
+    color: white;
+    text-shadow: none;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #55D9DF;
+}
+
+/* MAGAZINE COVER LAYOUT */
+
+.cover {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    gap: 20px;
+    min-height: 75vh;
+    padding: 20px 5%;
+}
+
+/* LEFT SIDE TEXT */
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 80px);
+    line-height: 1;
+    margin-bottom: 45px;
+}
+
+h1 span {
+    color: #55D9DF;
+}
+
+.fashion-text {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.fashion-text em {
+    font-family: Arial, sans-serif;
+    font-size: 65px;
+    color: #55D9DF;
+}
+
+/* CENTRAL FASHION MODEL */
+
+.model {
+    text-align: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.model img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.model img:hover {
+    transform: scale(1.05);
+}
+
+/* RIGHT SIDE TEXT */
+
+.right-text {
+    text-align: right;
+}
+
+.number {
+    font-size: 110px;
+    font-weight: 300;
+}
+
+.styling {
+    color: #55D9DF;
+    font-size: 42px;
+    font-style: italic;
+}
+
+.tips {
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+/* EXPLORE BUTTON */
+
+.explore {
+    display: inline-block;
+    margin-top: 80px;
+    padding: 18px 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.explore:hover {
+    background: #55D9DF;
+    color: #25214F;
+    transform: translateX(5px);
+}
+
+/* PAGE ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 720px) {
+
+    .logo {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .cover {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .model {
+        min-height: 0;
+    }
+
+    .model img {
+        max-height: 450px;
+    }
+
+    .right-text {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .fashion-text {
+        font-size: 28px;
+    }
+
+    .number {
+        font-size: 75px;
+    }
+
+    .explore {
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =================================
+   PAGE 3 — LOOK CLOSER
+================================= */
+
+body.closer-page {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #434eb5, #242047);
+    color: white;
+}
+
+.closer-content {
+    text-align: center;
+    padding: 30px 5% 50px;
+}
+
+.closer-content h1 {
+    font-family: Georgia, serif;
+    font-size: 60px;
+    color: #8ed5dc;
+    margin: 20px 0 10px;
+}
+
+.closer-content h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 10px 0;
+}
+
+.closer-subtitle {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.closer-models {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    align-items: end;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.closer-model {
+    text-align: center;
+}
+
+.closer-model img {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.closer-model img:hover {
+    transform: scale(1.06);
+}
+
+.hidden-letter {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: bold;
+    color: #8ed5dc;
+    margin-top: 15px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.hidden-letter.revealed {
+    opacity: 1;
+}
+
+.closer-description {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.closer-description p {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.closer-button {
+    background: transparent;
+    color: white;
+    border: 1px solid #8ed5dc;
+    padding: 14px 28px;
+    margin: 15px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.closer-button:hover {
+    background: #8ed5dc;
+    color: #242047;
+}
+
+#secret-message {
+    display: none;
+    color: #8ed5dc;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+#secret-message.revealed {
+    display: block;
+}
+
+.closer-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.closer-navigation a {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.closer-navigation a:hover {
+    background: #8ed5dc;
+    color: #242047;
+}
+
+.closer-page footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .closer-models {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .closer-content h1 {
+        font-size: 40px;
+    }
+
+    .closer-model img {
+        height: 260px;
+    }
+}
+
+/* =================================
+   PAGE 5 — THE ALPHABET
+================================= */
+
+body.alphabet-page {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #434eb5, #242047);
+    color: white;
+}
+
+.alphabet-content {
+    text-align: center;
+    padding: 30px 8% 50px;
+}
+
+.alphabet-content h1 {
+    font-family: Georgia, serif;
+    font-size: 60px;
+    color: #8ed5dc;
+    margin: 20px 0 10px;
+}
+
+.alphabet-content h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.alphabet-intro {
+    max-width: 650px;
+    margin: 20px auto;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.alphabet-instruction {
+    color: #8ed5dc;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 35px 0 20px;
+}
+
+#alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.alphabet-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(142, 213, 220, 0.3);
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.alphabet-card svg {
+    display: block;
+    width: 100%;
+    height: 110px;
+}
+
+.alphabet-card span {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #8ed5dc;
+    margin-top: 8px;
+}
+
+.alphabet-card:hover {
+    background: rgba(142, 213, 220, 0.15);
+    transform: translateY(-5px);
+}
+
+.alphabet-card.selected {
+    background: rgba(142, 213, 220, 0.2);
+    border: 2px solid #8ed5dc;
+}
+
+.alphabet-display {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(142, 213, 220, 0.3);
+}
+
+#selected-pose svg {
+    width: 180px;
+    height: 190px;
+}
+
+#selected-letter {
+    color: #8ed5dc;
+    font-size: 38px;
+    margin: 10px;
+}
+
+#selected-description {
+    font-family: Georgia, serif;
+    line-height: 1.6;
+}
+
+.alphabet-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.alphabet-navigation a {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.alphabet-navigation a:hover {
+    background: #8ed5dc;
+    color: #242047;
+}
+
+.alphabet-page footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    #alphabet-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #alphabet-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .alphabet-content h1 {
+        font-size: 38px;
+    }
+}
+footer {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: white;
+    padding: 15px 0;
+    margin: 0;
+    opacity: 0.7;
+}

@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Decode It | Semaphore Couture</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #414bb0, #252244);
+            color: white;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 30px 5%;
+        }
+
+        .logo {
+            font-family: Arial, sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #10183e;
+            text-shadow: 2px 2px #78cbd5;
+        }
+
+        .logo span {
+            color: white;
+            text-shadow: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8bd5df;
+        }
+
+        main {
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #8bd5df;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+        }
+
+        .intro {
+            max-width: 650px;
+            margin: 20px auto 45px;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        .signals {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .signal {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(139, 213, 223, 0.25);
+        }
+
+        .signal svg {
+            width: 100%;
+            max-width: 220px;
+            height: 280px;
+            transition: transform 0.3s;
+        }
+
+        .signal svg:hover {
+            transform: scale(1.05);
+        }
+
+        .signal-name {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .letter {
+            color: #8bd5df;
+            font-size: 45px;
+            margin: 15px 0;
+        }
+
+        .challenge {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 35px;
+            background: rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(139, 213, 223, 0.35);
+        }
+
+        .challenge h2 {
+            color: #8bd5df;
+            font-size: 28px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            margin: 25px auto;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #8bd5df;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        input::placeholder {
+            color: #c4c8e0;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+
+        button {
+            background: transparent;
+            color: white;
+            border: 1px solid #8bd5df;
+            padding: 12px 22px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        #feedback {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-top: 25px;
+        }
+
+        #hint {
+            color: #8bd5df;
+            line-height: 1.7;
+        }
+
+        #meaning {
+            max-width: 600px;
+            margin: 25px auto;
+            line-height: 1.7;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .bottom a {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .bottom a:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+
+            .signals {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .signals {
+                gap: 10px;
+            }
+
+            .signal {
+                padding: 10px;
+            }
+
+            .signal svg {
+                height: 180px;
+            }
+
+            .challenge {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html">Look Closer</a>
+            <a href="code.html">The Code</a>
+            <a href="alphabet.html">The Alphabet</a>
+            <a href="hidden.html">Hidden Message</a>
+            <a href="decode.html" class="active">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1>DECODE IT</h1>
+
+        <p class="subtitle">
+            Read the Message of the Models
+        </p>
+
+        <p class="intro">
+
+            Now it's your turn.
+
+            Look closely at the position of each model's arms
+            and use what you have learned about semaphore
+            to uncover the hidden message.
+
+        </p>
+
+        <section class="signals" id="signals">
+
+        </section>
+
+        <section class="challenge">
+
+            <h2>ENTER YOUR ANSWER</h2>
+
+            <p>
+                Four poses. Four letters. One hidden message.
+            </p>
+
+            <form onsubmit="checkAnswer(); return false;">
+
+                <input type="text"
+                       id="answer"
+                       maxlength="4"
+                       autocomplete="off"
+                       aria-label="Enter the hidden message"
+                       placeholder="Type the hidden message...">
+
+                <button type="submit" onclick="checkAnswer()">
+                    CHECK ANSWER
+                </button>
+
+            </form>
+
+            <p id="feedback" aria-live="polite"></p>
+
+            <div class="controls">
+
+                <button onclick="showHint()">
+                    HINT
+                </button>
+
+                <button onclick="retry()">
+                    RETRY
+                </button>
+
+            </div>
+
+            <p id="hint" hidden>
+
+                The first letter is F.
+                The last two letters are identical.
+
+                Think about what every artist should have.
+
+            </p>
+
+            <p id="meaning" hidden>
+
+                Art should be free.
+
+                Artists should be able to express their
+                thoughts and emotions without constantly
+                having to change their work to satisfy
+                algorithms or follow popular trends.
+
+                Creativity is a form of freedom.
+
+            </p>
+
+        </section>
+
+        <div class="bottom">
+
+            <a href="hidden.html">
+                &larr; BACK TO THE HIDDEN MESSAGE
+            </a>
+
+            <a href="alphabet.html">
+                VIEW THE ALPHABET
+            </a>
+
+            <a href="create.html" id="nextPage" hidden>
+                CREATE YOUR OWN MESSAGE &rarr;
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        &copy; 2026 Semaphore Couture
+
+    </footer>
+
+    <script>
+
+        const secret = "FREE";
+
+        const colours = [
+            "#83c9ef",
+            "#ed8bbd",
+            "#a18be9",
+            "#e2d66c"
+        ];
+
+        const poses = {
+
+            F: [
+                [90, 130],
+                [174, 65]
+            ],
+
+            R: [
+                [26, 65],
+                [174, 65]
+            ],
+
+            E: [
+                [90, 130],
+                [150, 15]
+            ]
+
+        };
+
+        function createModel(letter, colour) {
+
+            const arms = poses[letter];
+
+            return `
+
+                <svg viewBox="0 0 200 250"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Semaphore fashion pose">
+
+                    <circle cx="100" cy="30"
+                            r="16"
+                            fill="#efd1b8"/>
+
+                    <path d="M84 28 Q80 4 100 8
+                             Q120 4 116 28
+                             Q100 12 84 28"
+                          fill="#282535"/>
+
+                    <path d="M90 45 L90 57
+                             L110 57 L110 45"
+                          fill="#efd1b8"/>
+
+                    <path d="M85 65
+                             L${arms[0][0]} ${arms[0][1]}
+                             M115 65
+                             L${arms[1][0]} ${arms[1][1]}"
+                          fill="none"
+                          stroke="#efd1b8"
+                          stroke-width="10"
+                          stroke-linecap="round"/>
+
+                    <path d="M85 55 L115 55
+                             L112 100 L150 205
+                             L50 205 L88 100 Z"
+                          fill="${colour}"/>
+
+                    <path d="M85 55 L112 100
+                             L50 205 L120 160 Z"
+                          fill="white"
+                          opacity="0.22"/>
+
+                    <path d="M115 55 L88 100
+                             L150 205 L90 170 Z"
+                          fill="black"
+                          opacity="0.15"/>
+
+                    <path d="M80 205 L75 237
+                             M120 205 L125 237"
+                          stroke="#efd1b8"
+                          stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <path d="M75 237 L64 242
+                             M125 237 L136 242"
+                          stroke="${colour}"
+                          stroke-width="7"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            `;
+
+        }
+
+        function displayModels() {
+
+            const container =
+                document.getElementById("signals");
+
+            container.innerHTML = "";
+
+            for (let i = 0; i < secret.length; i++) {
+
+                container.innerHTML += `
+
+                    <div class="signal">
+
+                        ${createModel(secret[i], colours[i])}
+
+                        <p class="signal-name">
+                            SIGNAL 0${i + 1}
+                        </p>
+
+                        <div class="letter"
+                             id="letter${i}">
+                            ?
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+        function checkAnswer() {
+
+            const answer = document
+                .getElementById("answer")
+                .value
+                .trim()
+                .toUpperCase();
+
+            const feedback =
+                document.getElementById("feedback");
+
+            if (answer === secret) {
+
+                feedback.textContent =
+                    "CORRECT! The hidden message is FREE.";
+
+                feedback.style.color = "#8bd5df";
+
+                for (let i = 0; i < secret.length; i++) {
+
+                    document.getElementById("letter" + i)
+                        .textContent = secret[i];
+
+                }
+
+                document.getElementById("meaning")
+                    .hidden = false;
+
+                document.getElementById("nextPage")
+                    .hidden = false;
+
+                document.getElementById("hint")
+                    .hidden = true;
+
+            } else {
+
+                feedback.textContent =
+                    "Not quite. Look closer at the poses and try again.";
+
+                feedback.style.color = "#ffc0cb";
+
+                document.getElementById("meaning")
+                    .hidden = true;
+
+                document.getElementById("nextPage")
+                    .hidden = true;
+
+                for (let i = 0; i < secret.length; i++) {
+
+                    document.getElementById("letter" + i)
+                        .textContent = "?";
+
+                }
+
+            }
+
+        }
+
+        function showHint() {
+
+            const hint = document.getElementById("hint");
+
+            hint.hidden = !hint.hidden;
+
+        }
+
+        function retry() {
+
+            document.getElementById("answer").value = "";
+
+            document.getElementById("feedback")
+                .textContent = "";
+
+            document.getElementById("hint")
+                .hidden = true;
+
+            document.getElementById("meaning")
+                .hidden = true;
+
+            document.getElementById("nextPage")
+                .hidden = true;
+
+            for (let i = 0; i < secret.length; i++) {
+
+                document.getElementById("letter" + i)
+                    .textContent = "?";
+
+            }
+
+            document.getElementById("answer").focus();
+
+        }
+
+        displayModels();
+
+    </script>
+
+</body>
+
+</html>

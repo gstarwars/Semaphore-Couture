@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Code | Semaphore Couture</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4054C5, #25214F);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* HEADER AND LOGO */
+
+        header {
+            padding: 25px 5%;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #17104F;
+            text-shadow: 2px 2px #55D9DF;
+        }
+
+        .logo span {
+            color: white;
+            text-shadow: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #80D6DF;
+        }
+
+        /* PAGE TITLE */
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 65px);
+            color: #80D6DF;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 50px 10%;
+        }
+
+        .illustration {
+            text-align: center;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+
+        .illustration img:hover {
+            transform: scale(1.05);
+        }
+
+        .description h2 {
+            color: #80D6DF;
+            font-family: Georgia, serif;
+            font-size: 36px;
+        }
+
+        .description p {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        /* HIDDEN MESSAGE SECTION */
+
+        .decoder {
+            margin: 20px 10% 50px;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid rgba(128, 214, 223, 0.4);
+        }
+
+        .decoder h3 {
+            font-weight: normal;
+            letter-spacing: 5px;
+            color: #80D6DF;
+        }
+
+        #secret {
+            font-family: monospace;
+            font-size: clamp(24px, 4vw, 40px);
+            letter-spacing: 3px;
+            overflow-wrap: anywhere;
+            margin: 35px 0;
+            transition: color 0.4s, transform 0.4s;
+        }
+
+        #secret.decoded {
+            color: #80D6DF;
+            transform: scale(1.05);
+        }
+
+        button {
+            padding: 16px 30px;
+            background: transparent;
+            color: white;
+            border: 1px solid #80D6DF;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            background: #80D6DF;
+            color: #25214F;
+        }
+
+        #explanation {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        /* RETURN BUTTON */
+
+        .bottom {
+            text-align: center;
+            padding: 20px 20px 50px;
+        }
+
+        .return {
+            display: inline-block;
+            padding: 18px 30px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            transition: background 0.3s;
+        }
+
+        .return:hover {
+            background: #4054C5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 720px) {
+
+            .logo {
+                font-size: 30px;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                padding: 30px 6%;
+                gap: 20px;
+            }
+
+            .description {
+                text-align: center;
+            }
+
+            .description h2 {
+                font-size: 28px;
+            }
+
+            .description p {
+                font-size: 18px;
+            }
+
+            .decoder {
+                margin: 20px 6% 40px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                transition: none !important;
+            }
+
+            .illustration img:hover,
+            #secret.decoded {
+                transform: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html">Look Closer</a>
+            <a href="code.html" class="active">The Code</a>
+            <a href="alphabet.html">The Alphabet</a>
+            <a href="hidden.html">Hidden Message</a>
+            <a href="decode.html">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1>THE CODE</h1>
+
+        <p class="subtitle">
+            More than meets the eye.
+        </p>
+
+        <section class="content">
+
+            <div class="illustration">
+
+                <img src="images/Semaphore.png"
+                     alt="Semaphore communication illustration">
+
+            </div>
+
+            <div class="description">
+
+                <h2>FASHION IS A LANGUAGE.</h2>
+
+                <p>
+                    Every gesture, every movement and every
+                    design carries a message.
+                </p>
+
+                <p>
+                    But what happens when our freedom of
+                    expression is controlled by an algorithm?
+                    When artists are encouraged to follow trends
+                    rather than express their own ideas?
+                </p>
+
+                <p>
+                    Semaphore Couture explores how fashion
+                    can become a hidden form of communication.
+                    Through exaggerated gestures and creative
+                    designs, artists can express themselves
+                    beyond conventional expectations.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="decoder">
+
+            <h3>HIDDEN TRANSMISSION</h3>
+
+            <p id="secret">
+                .- .-. - / ... .... --- ..- .-.. -.. /
+                -... . / ..-. .-. . .
+            </p>
+
+            <button id="decodeButton"
+                    onclick="decodeMessage()"
+                    aria-expanded="false">
+
+                DECODE THE MESSAGE
+
+            </button>
+
+            <p id="explanation" hidden>
+                Creativity should not be controlled by
+                algorithms or popularity. Art is a way
+                of turning our thoughts and emotions
+                into reality without losing what makes
+                us unique.
+            </p>
+
+        </section>
+
+        <div class="bottom">
+
+            <a class="return" href="alphabet.html">
+                EXPLORE THE ALPHABET &rarr;
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Semaphore Couture
+    </footer>
+
+    <script>
+
+        let decoded = false;
+
+        function decodeMessage() {
+
+            const secret = document.getElementById("secret");
+
+            const button = document.getElementById("decodeButton");
+
+            const explanation = document.getElementById("explanation");
+
+            decoded = !decoded;
+
+            if (decoded) {
+
+                secret.textContent = "ART SHOULD BE FREE.";
+
+                secret.classList.add("decoded");
+
+                button.textContent = "HIDE MESSAGE";
+
+                explanation.hidden = false;
+
+            } else {
+
+                secret.textContent =
+                    ".- .-. - / ... .... --- ..- .-.. -.. / -... . / ..-. .-. . .";
+
+                secret.classList.remove("decoded");
+
+                button.textContent = "DECODE THE MESSAGE";
+
+                explanation.hidden = true;
+
+            }
+
+            button.setAttribute(
+                "aria-expanded",
+                String(decoded)
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

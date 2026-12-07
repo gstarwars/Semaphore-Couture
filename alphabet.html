@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Alphabet | Semaphore Couture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="alphabet-page">
+
+    <header>
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html">Look Closer</a>
+            <a href="code.html">The Code</a>
+            <a href="alphabet.html" class="active">The Alphabet</a>
+            <a href="hidden.html">Hidden Message</a>
+            <a href="decode.html">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+    </header>
+
+    <main class="alphabet-content">
+
+        <h1>THE ALPHABET</h1>
+
+        <h2>The Language of Signals</h2>
+
+        <p class="alphabet-intro">
+            Every position carries a meaning.
+            Explore the semaphore alphabet and discover
+            how gestures can become a form of communication.
+        </p>
+
+        <p class="alphabet-instruction">
+            SELECT A LETTER TO EXPLORE ITS POSE
+        </p>
+
+        <div id="alphabet-grid"></div>
+
+        <div class="alphabet-display">
+            <div id="selected-pose"></div>
+
+            <h2 id="selected-letter">
+                Select a letter
+            </h2>
+
+            <p id="selected-description">
+                Discover how each letter is communicated
+                through the position of the arms.
+            </p>
+        </div>
+
+        <div class="alphabet-navigation">
+
+            <a href="code.html">
+                ← BACK TO THE CODE
+            </a>
+
+            <a href="hidden.html">
+                DISCOVER THE HIDDEN MESSAGE →
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Semaphore Couture
+    </footer>
+
+    <script>
+
+        const alphabet = {
+            A: [0,1],
+            B: [0,2],
+            C: [0,3],
+            D: [0,4],
+            E: [0,5],
+            F: [0,6],
+            G: [0,7],
+            H: [1,2],
+            I: [1,3],
+            J: [4,6],
+            K: [1,4],
+            L: [1,5],
+            M: [1,6],
+            N: [1,7],
+            O: [2,3],
+            P: [2,4],
+            Q: [2,5],
+            R: [2,6],
+            S: [2,7],
+            T: [3,4],
+            U: [3,5],
+            V: [4,7],
+            W: [5,6],
+            X: [5,7],
+            Y: [3,6],
+            Z: [6,7]
+        };
+
+        const positions = [
+            [0, 1],
+            [-0.707, 0.707],
+            [-1, 0],
+            [-0.707, -0.707],
+            [0, -1],
+            [0.707, -0.707],
+            [1, 0],
+            [0.707, 0.707]
+        ];
+
+        function drawPose(letter) {
+
+            const arms = alphabet[letter];
+
+            function drawArm(position, shoulder) {
+
+                const direction = positions[position];
+
+                const x = shoulder + direction[0] * 30;
+                const y = 43 + direction[1] * 30;
+
+                return `
+                    <line x1="${shoulder}" y1="43"
+                          x2="${x}" y2="${y}"
+                          stroke="#d9e9f5"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <g transform="translate(${x},${y})">
+                        <rect x="-8" y="-8"
+                              width="16" height="16"
+                              fill="#f4d44d"/>
+
+                        <polygon points="-8,-8 8,-8 8,8"
+                                 fill="#e34b55"/>
+                    </g>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 120 130"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="60" cy="25" r="10"
+                            fill="#d9e9f5"/>
+
+                    <path d="M49 39 L71 39 L68 82 L52 82 Z"
+                          fill="#8ed5dc"/>
+
+                    <line x1="55" y1="80"
+                          x2="49" y2="115"
+                          stroke="#d9e9f5"
+                          stroke-width="6"
+                          stroke-linecap="round"/>
+
+                    <line x1="65" y1="80"
+                          x2="71" y2="115"
+                          stroke="#d9e9f5"
+                          stroke-width="6"
+                          stroke-linecap="round"/>
+
+                    ${drawArm(arms[0], 52)}
+                    ${drawArm(arms[1], 68)}
+
+                </svg>
+            `;
+        }
+
+        const grid = document.getElementById("alphabet-grid");
+
+        Object.keys(alphabet).forEach(letter => {
+
+            const card = document.createElement("button");
+
+            card.className = "alphabet-card";
+
+            card.innerHTML = `
+                ${drawPose(letter)}
+                <span>${letter}</span>
+            `;
+
+            card.onclick = function() {
+
+                document.querySelectorAll(".alphabet-card")
+                    .forEach(item => {
+                        item.classList.remove("selected");
+                    });
+
+                card.classList.add("selected");
+
+                document.getElementById("selected-pose")
+                    .innerHTML = drawPose(letter);
+
+                document.getElementById("selected-letter")
+                    .textContent = letter;
+
+                document.getElementById("selected-description")
+                    .textContent =
+                    "This is the semaphore signal for the letter " +
+                    letter + ".";
+
+            };
+
+            grid.appendChild(card);
+
+        });
+
+    </script>
+
+</body>
+</html>

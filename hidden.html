@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Hidden Message | Semaphore Couture</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #414bb0, #252244);
+            color: white;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 30px 5%;
+        }
+
+        .logo {
+            font-family: Arial, sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #10183e;
+            text-shadow: 2px 2px #78cbd5;
+        }
+
+        .logo span {
+            color: white;
+            text-shadow: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8bd5df;
+        }
+
+        main {
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #8bd5df;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .collection {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .model {
+            text-align: center;
+        }
+
+        .model img {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .model img:hover {
+            transform: scale(1.05);
+        }
+
+        .look {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+
+        .letter {
+            font-size: 55px;
+            color: #8bd5df;
+            margin: 15px 0;
+        }
+
+        button {
+            background: transparent;
+            color: white;
+            border: 1px solid #8bd5df;
+            padding: 12px 22px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        .transmission {
+            margin: 60px auto 30px;
+            max-width: 1200px;
+            padding: 35px;
+            background: rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(139, 213, 223, 0.35);
+        }
+
+        .transmission h3 {
+            font-family: Arial, sans-serif;
+            color: #8bd5df;
+            font-weight: normal;
+            letter-spacing: 5px;
+            font-size: 14px;
+        }
+
+        #message {
+            font-family: monospace;
+            font-size: 40px;
+            letter-spacing: 15px;
+            color: #8bd5df;
+            margin: 30px 0;
+        }
+
+        #meaning {
+            max-width: 650px;
+            margin: 25px auto 0;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .bottom a {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .bottom a:hover {
+            background: #8bd5df;
+            color: #252244;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+
+            .collection {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .collection {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .model img {
+                height: 230px;
+            }
+
+            #message {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Semaphore<span>Couture</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">The Collection</a>
+            <a href="closer.html">Look Closer</a>
+            <a href="code.html">The Code</a>
+            <a href="alphabet.html">The Alphabet</a>
+            <a href="hidden.html" class="active">Hidden Message</a>
+            <a href="decode.html">Decode It</a>
+            <a href="create.html">Create Your Own</a>
+            <a href="gallery.html">Your Collection</a>
+            <a href="about.html">Behind the Project</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1>THE HIDDEN MESSAGE</h1>
+
+        <p class="subtitle">
+            Decoding the Collection
+        </p>
+
+        <p class="intro">
+            What if these were more than just fashion poses?
+            Each model represents a letter.
+            Reveal the letters to discover the message
+            hidden within the collection.
+        </p>
+
+        <section class="collection">
+
+            <div class="model">
+
+                <img src="images/Model1.png"
+                     alt="Fashion model 1">
+
+                <p class="look">LOOK 01</p>
+
+                <div class="letter" id="letter0">?</div>
+
+                <button onclick="revealLetter(0)">
+                    Reveal Letter
+                </button>
+
+            </div>
+
+            <div class="model">
+
+                <img src="images/Model2.png"
+                     alt="Fashion model 2">
+
+                <p class="look">LOOK 02</p>
+
+                <div class="letter" id="letter1">?</div>
+
+                <button onclick="revealLetter(1)">
+                    Reveal Letter
+                </button>
+
+            </div>
+
+            <div class="model">
+
+                <img src="images/Model3.png"
+                     alt="Fashion model 3">
+
+                <p class="look">LOOK 03</p>
+
+                <div class="letter" id="letter2">?</div>
+
+                <button onclick="revealLetter(2)">
+                    Reveal Letter
+                </button>
+
+            </div>
+
+            <div class="model">
+
+                <img src="images/Model4.png"
+                     alt="Fashion model 4">
+
+                <p class="look">LOOK 04</p>
+
+                <div class="letter" id="letter3">?</div>
+
+                <button onclick="revealLetter(3)">
+                    Reveal Letter
+                </button>
+
+            </div>
+
+            <div class="model">
+
+                <img src="images/Model5.png"
+                     alt="Fashion model 5">
+
+                <p class="look">LOOK 05</p>
+
+                <div class="letter" id="letter4">?</div>
+
+                <button onclick="revealLetter(4)">
+                    Reveal Letter
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="transmission">
+
+            <h3>HIDDEN TRANSMISSION</h3>
+
+            <div id="message" aria-live="polite">
+                _ _ _ _ _
+            </div>
+
+            <button id="decodeButton"
+                    onclick="toggleMessage()">
+
+                REVEAL THE MESSAGE
+
+            </button>
+
+            <p id="meaning" hidden>
+
+                WATCH.
+
+                In a world where algorithms constantly
+                influence what we see, we often forget
+                how much of our online activity is being
+                observed.
+
+                Through fashion and semaphore, a simple
+                pose can become a hidden form of
+                communication.
+
+                Sometimes, the most important messages
+                are hidden in plain sight.
+
+            </p>
+
+        </section>
+
+        <div class="bottom">
+
+            <a href="alphabet.html">
+                &larr; BACK TO THE ALPHABET
+            </a>
+
+            <a href="decode.html">
+                DECODE ANOTHER &rarr;
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Semaphore Couture
+    </footer>
+
+    <script>
+
+        const letters = ["W", "A", "T", "C", "H"];
+
+        let revealed = [
+            false, false, false, false, false
+        ];
+
+        function revealLetter(index) {
+
+            revealed[index] = true;
+
+            updateMessage();
+
+        }
+
+        function updateMessage() {
+
+            for (let i = 0; i < letters.length; i++) {
+
+                document.getElementById("letter" + i)
+                    .textContent =
+                    revealed[i] ? letters[i] : "?";
+
+            }
+
+            document.getElementById("message")
+                .textContent = letters.map(
+                    (letter, index) =>
+                    revealed[index] ? letter : "_"
+                ).join(" ");
+
+            const complete = revealed.every(
+                value => value === true
+            );
+
+            document.getElementById("meaning")
+                .hidden = !complete;
+
+            document.getElementById("decodeButton")
+                .textContent = complete
+                ? "HIDE THE MESSAGE"
+                : "REVEAL THE MESSAGE";
+
+        }
+
+        function toggleMessage() {
+
+            const complete = revealed.every(
+                value => value === true
+            );
+
+            revealed = revealed.map(
+                () => !complete
+            );
+
+            updateMessage();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
